@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import SportIcon from "../SportIcon";
+import ArrowIcon from "../../ArrowIcon";
 import {
   fetchSportActivities,
   formatShortDate,
@@ -169,9 +170,16 @@ export default function RecentRuns() {
             )
           }
         >
-          {hasMore
-            ? `Show more runs (${runs.length - visibleCount} remaining) ↓`
-            : "Show fewer runs ↑"}
+          {hasMore ? (
+            <>
+              Show more runs ({runs.length - visibleCount} remaining){" "}
+              <ArrowIcon direction="down" size={13} />
+            </>
+          ) : (
+            <>
+              Show fewer runs <ArrowIcon direction="up" size={13} />
+            </>
+          )}
         </button>
       )}
     </div>

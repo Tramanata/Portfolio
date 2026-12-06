@@ -1,4 +1,5 @@
 import SportIcon from "./SportIcon";
+import ArrowIcon from "../ArrowIcon";
 import {
   formatWeekRange,
   formatWeekdayShort,
@@ -116,7 +117,7 @@ export default function WeeklyStats({
               aria-label="Previous week"
               title="Previous week"
             >
-              ←
+              <ArrowIcon direction="left" size={14} />
             </button>
             <span className="health-pager-label">Week</span>
             <button
@@ -127,7 +128,7 @@ export default function WeeklyStats({
               aria-label="Next week"
               title="Next week"
             >
-              →
+              <ArrowIcon direction="right" size={14} />
             </button>
           </div>
 

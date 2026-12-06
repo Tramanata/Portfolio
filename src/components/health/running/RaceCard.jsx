@@ -1,3 +1,4 @@
+import ArrowIcon from "../../ArrowIcon";
 import "./RaceCard.css";
 
 export default function RaceCard({ race }) {
@@ -19,7 +20,7 @@ export default function RaceCard({ race }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Official results <span aria-hidden="true">↗</span>
+              Official results <ArrowIcon direction="up-right" size={12} />
             </a>
           )}
 
@@ -29,7 +30,7 @@ export default function RaceCard({ race }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Strava <span aria-hidden="true">↗</span>
+              Strava <ArrowIcon direction="up-right" size={12} />
             </a>
           )}
         </div>

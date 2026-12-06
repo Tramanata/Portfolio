@@ -1,3 +1,5 @@
+import ArrowIcon from "../ArrowIcon";
+
 function BrandLogo({ brand }) {
   if (brand === "strava") {
     return (
@@ -77,9 +79,7 @@ export default function ProfileLink({ brand, label, href }) {
     >
       <BrandLogo brand={brand} />
       <span>{label}</span>
-      <span className="health-profile-arrow" aria-hidden="true">
-        ↗
-      </span>
+      <ArrowIcon direction="up-right" size={12} className="health-profile-arrow" />
     </a>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import SportIcon from "../SportIcon";
 import ProfileLink from "../ProfileLink";
+import ArrowIcon from "../../ArrowIcon";
 import {
   fetchSportActivities,
   formatShortDate,
@@ -164,9 +165,16 @@ export default function ClimbingSection() {
                 )
               }
             >
-              {visibleCount < sessions.length
-                ? `Show more sessions (${sessions.length - visibleCount} remaining) ↓`
-                : "Show fewer sessions ↑"}
+              {visibleCount < sessions.length ? (
+                <>
+                  Show more sessions ({sessions.length - visibleCount} remaining){" "}
+                  <ArrowIcon direction="down" size={13} />
+                </>
+              ) : (
+                <>
+                  Show fewer sessions <ArrowIcon direction="up" size={13} />
+                </>
+              )}
             </button>
           )}
         </div>
