@@ -4,7 +4,8 @@ import { useAnimations, useFBX, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils";
 
-const MODEL_PATH = "/models/667dba0aa357b441c20c6776.glb";
+// Separate query string isolates HealthAvatar's useGLTF cache from the Home screen Avatar (which mutates its shared skeleton with Typing.fbx)
+const MODEL_PATH = "/models/667dba0aa357b441c20c6776.glb?health=1";
 const BACKPACK_PATH = "/models/backpack.glb";
 const IDLE_PATH = "/animations/Idle.glb";
 const RUN_PATH = "/animations/Run.glb";
@@ -223,7 +224,11 @@ function HealthAvatarModel({ activity }) {
     const clone = cloneSkeleton(scene);
 
     // Clone materials ONLY (never replace SkinnedMesh geometry, which breaks bone skinning)
+    // and reset every skeleton to its pristine bind pose.
     clone.traverse((child) => {
+      if (child.isSkinnedMesh && child.skeleton) {
+        child.skeleton.pose();
+      }
       if (!child.isMesh || !child.material) return;
       const matName = child.material.name || "";
 
@@ -280,7 +285,8 @@ function HealthAvatarModel({ activity }) {
     spine2Ref.current = clonedScene.getObjectByName("Spine2") || null;
   }, [clonedScene]);
 
-  // Switch mocap animations cleanly when tab changes
+  // Switch mocap animations cleanly when tab changes (instant on first mount to avoid A-pose flash)
+  const hasMountedRef = useRef(false);
   useEffect(() => {
     const targetName =
       activity === "Running"
@@ -291,19 +297,20 @@ function HealthAvatarModel({ activity }) {
             ? "Climb"
             : "Idle";
 
+    const fadeDuration = hasMountedRef.current ? 0.3 : 0;
+    hasMountedRef.current = true;
+
     Object.entries(actions).forEach(([name, action]) => {
       if (!action) return;
       if (name === targetName) {
-        action.reset().fadeIn(0.3).play();
-        if (name === "Walk") {
-          action.timeScale = 0.85; // Steady uphill hiking cadence
-        } else if (name === "Climb") {
+        action.reset().fadeIn(fadeDuration).play();
+        if (name === "Walk" || name === "Climb") {
           action.timeScale = 0.85;
         } else {
           action.timeScale = 1;
         }
       } else {
-        action.fadeOut(0.3);
+        action.fadeOut(fadeDuration);
       }
     });
   }, [activity, actions]);

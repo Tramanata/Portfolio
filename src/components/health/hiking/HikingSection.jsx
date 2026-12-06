@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import SportIcon from "../SportIcon";
 import ProfileLink from "../ProfileLink";
+import ArrowIcon from "../../ArrowIcon";
 import {
   fetchSportActivities,
   formatShortDate,
@@ -161,9 +162,16 @@ export default function HikingSection() {
                 )
               }
             >
-              {visibleCount < hikes.length
-                ? `Show more hikes (${hikes.length - visibleCount} remaining) ↓`
-                : "Show fewer hikes ↑"}
+              {visibleCount < hikes.length ? (
+                <>
+                  Show more hikes ({hikes.length - visibleCount} remaining){" "}
+                  <ArrowIcon direction="down" size={13} />
+                </>
+              ) : (
+                <>
+                  Show fewer hikes <ArrowIcon direction="up" size={13} />
+                </>
+              )}
             </button>
           )}
         </div>

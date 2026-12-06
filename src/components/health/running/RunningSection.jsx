@@ -1,6 +1,7 @@
 import RaceList from "./RaceList";
 import RecentRuns from "./RecentRuns";
 import ProfileLink from "../ProfileLink";
+import ArrowIcon from "../../ArrowIcon";
 import { races, upcomingRaces } from "../../../data/races";
 
 function getDaysUntil(isoDate) {
@@ -52,7 +53,7 @@ export default function RunningSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Race details <span aria-hidden="true">↗</span>
+                        Race details <ArrowIcon direction="up-right" size={12} />
                       </a>
                     )}
                   </div>

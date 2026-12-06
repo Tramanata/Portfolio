@@ -1,4 +1,5 @@
 import SportIcon from "./SportIcon";
+import ArrowIcon from "../ArrowIcon";
 import {
   formatDayHeading,
   formatShortDate,
@@ -77,7 +78,7 @@ export default function DailySummary({
               aria-label="Previous day"
               title="Previous day"
             >
-              ←
+              <ArrowIcon direction="left" size={14} />
             </button>
 
             <label className="health-date-picker" title="Pick a date">
@@ -101,7 +102,7 @@ export default function DailySummary({
               aria-label="Next day"
               title="Next day"
             >
-              →
+              <ArrowIcon direction="right" size={14} />
             </button>
           </div>
 

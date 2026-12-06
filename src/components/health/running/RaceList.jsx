@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ArrowIcon from "../../ArrowIcon";
 import RaceCard from "./RaceCard";
 
 export default function RaceList({ races }) {
@@ -25,9 +26,15 @@ export default function RaceList({ races }) {
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded
-            ? "Show fewer races ↑"
-            : `Show all ${races.length} races ↓`}
+          {expanded ? (
+            <>
+              Show fewer races <ArrowIcon direction="up" size={13} />
+            </>
+          ) : (
+            <>
+              Show all {races.length} races <ArrowIcon direction="down" size={13} />
+            </>
+          )}
         </button>
       )}
     </div>
