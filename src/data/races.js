@@ -1,3 +1,22 @@
+export const upcomingRaces = [
+  {
+    id: "atlanta-half-marathon-2027",
+    name: "2027 Publix Atlanta Half Marathon",
+    distance: "13.1 miles",
+    date: "March 2027",
+    location: "Atlanta, GA",
+    link: "https://www.atlantatrackclub.org/publix-atlanta-marathon",
+  },
+  {
+    id: "nashville-rock-n-roll-2027",
+    name: "2027 Nashville Rock 'n' Roll Marathon",
+    distance: "26.2 miles",
+    date: "April 2027",
+    location: "Nashville, TN",
+    link: "https://www.runrocknroll.com/nashville",
+  },
+];
+
 export const races = [
   {
     id: "charlotte-half-marathon-2026",
