@@ -9,7 +9,7 @@ const activities = ["Overall", "Running", "Hiking", "Climbing"];
 
 export default function Health() {
   const [menuOpened, setMenuOpened] = useState(false);
-  const [activeActivity, setActiveActivity] = useState("Overall", "Running", "Hiking");
+  const [activeActivity, setActiveActivity] = useState("Overall");
 
   return (
     <div className="page">
