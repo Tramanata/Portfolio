@@ -125,6 +125,16 @@ export function formatDistanceMiles(meters) {
   return `${miles.toFixed(miles >= 10 ? 1 : 2)} mi`;
 }
 
+export function formatPacePerMile(durationSeconds, distanceMeters) {
+  if (!durationSeconds || !distanceMeters || distanceMeters <= 0) return null;
+  const miles = distanceMeters / 1609.344;
+  if (miles <= 0) return null;
+  const secPerMile = Math.round(durationSeconds / miles);
+  const mins = Math.floor(secPerMile / 60);
+  const secs = secPerMile % 60;
+  return `${mins}:${String(secs).padStart(2, "0")} /mi`;
+}
+
 export function formatElevationFeet(meters) {
   if (!meters || meters <= 0) return null;
   return `${Math.round(meters * 3.28084).toLocaleString()} ft`;
@@ -350,5 +360,43 @@ export async function fetchHealthHistory(days = 56) {
     activities,
     source: "supabase",
     lastSyncedAt,
+  };
+}
+
+/**
+ * Fetches activities for a specific sport (e.g. "running", "hiking", "climbing")
+ * from Supabase if configured, or filters the sample dataset locally.
+ */
+export async function fetchSportActivities(sportType, { limit = 60 } = {}) {
+  if (!isSupabaseConfigured()) {
+    const sample = buildSampleHealthData();
+    return {
+      activities: sample.activities
+        .filter((a) => a.sport_type === sportType)
+        .slice(0, limit),
+      source: "sample",
+    };
+  }
+
+  const headers = {
+    apikey: SUPABASE_KEY,
+  };
+  if (!SUPABASE_KEY.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+  }
+
+  const url = `${SUPABASE_URL}/rest/v1/public_health_activities?sport_type=eq.${encodeURIComponent(
+    sportType
+  )}&order=start_time.desc&limit=${limit}`;
+
+  const res = await fetch(url, { headers });
+  if (!res.ok) {
+    throw new Error(`Failed to load ${sportType} activities from Supabase.`);
+  }
+
+  const activities = await res.json();
+  return {
+    activities,
+    source: "supabase",
   };
 }

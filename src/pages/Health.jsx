@@ -2,10 +2,19 @@ import { useState } from "react";
 import { Menu } from "../components/Menu";
 import RunningSection from "../components/health/running/RunningSection";
 import HikingSection from "../components/health/hiking/HikingSection";
+import ClimbingSection from "../components/health/climbing/ClimbingSection";
 import OverallSection from "../components/health/OverallSection";
+import HealthAvatar from "../components/health/HealthAvatar";
 import "../styles/Health.css";
 
 const activities = ["Overall", "Running", "Hiking", "Climbing"];
+
+const activityTitles = {
+  Overall: "Health",
+  Running: "Running",
+  Hiking: "Hiking",
+  Climbing: "Climbing",
+};
 
 export default function Health() {
   const [menuOpened, setMenuOpened] = useState(false);
@@ -20,11 +29,11 @@ export default function Health() {
 
       <main className="health">
         <header className="health-header">
-          <p className="health-eyebrow">LIFE OUTSIDE WORK</p>
-          <h1 className="health-title">Health & Adventure.</h1>
-          <p className="health-description">
-            Big into running, hiking, climbing, and staying active
-          </p>
+          <div className="health-header-copy">
+            <p className="health-eyebrow">LIFE OUTSIDE WORK</p>
+            <h1 className="health-title">{activityTitles[activeActivity]}</h1>
+          </div>
+          <HealthAvatar activity={activeActivity} />
         </header>
 
         <div
@@ -53,13 +62,7 @@ export default function Health() {
           {activeActivity === "Overall" && <OverallSection />}
           {activeActivity === "Running" && <RunningSection />}
           {activeActivity === "Hiking" && <HikingSection />}
-
-          {activeActivity === "Climbing" && (
-            <div className="health-placeholder">
-              <h2>A little higher each time.</h2>
-              <p>Climbing sessions and favorite routes coming soon.</p>
-            </div>
-          )}
+          {activeActivity === "Climbing" && <ClimbingSection />}
         </section>
       </main>
     </div>
