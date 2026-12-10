@@ -8,7 +8,7 @@ import chariotlogo from "../assets/pictures/chariot-logo.png"
 const projects = [
   {
     title: "OpenScalers",
-    context: "Creator of Openscalers",
+    context: "Creator of OpenScalers · In progress",
     description:
       "Open-source tools for building, monitoring, and managing distributed compute infrastructure.",
     tech: ["Go", "Distributed-Systems", "Docker", "PostgreSQL", "REST-API", "Prometheus"],
