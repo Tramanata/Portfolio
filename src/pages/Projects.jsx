@@ -6,14 +6,34 @@ import chariotlogo from "../assets/pictures/chariot-logo.png"
 
 // `image` is optional; cards without one render text-only.
 const projects = [
-    {
+  {
     title: "OpenScalers",
-    context: "Creator of Openscalers",
+    context: "Creator of OpenScalers · In progress",
     description:
       "Open-source tools for building, monitoring, and managing distributed compute infrastructure.",
     tech: ["Go", "Distributed-Systems", "Docker", "PostgreSQL", "REST-API", "Prometheus"],
     links: [
       { label: "GitHub", href: "https://github.com/Openscalers-dev/opencompute" },
+    ],
+  },
+  {
+    title: "Go Blockchain RPC Proxy",
+    context: "Personal project · In progress",
+    description:
+      "A lightweight HTTP reverse proxy written in Go that forwards JSON-RPC requests to an upstream Base mainnet node, with request context propagation, upstream timeouts, and a health check endpoint.",
+    tech: ["Go", "HTTP", "JSON-RPC", "Base"],
+    links: [
+      { label: "GitHub", href: "https://github.com/Tramanata/blockchain-rpc-proxy" },
+    ],
+  },
+  {
+    title: "InferenceOps",
+    context: "Personal project · In progress",
+    description:
+      "A local ML inference infrastructure project for deploying, benchmarking, and comparing a containerized CPU object-detection service across Docker Compose and a local kind Kubernetes cluster using RF-DETR Nano and Supervision.",
+    tech: ["Python", "Docker", "Kubernetes", "kind", "Roboflow", "Supervision"],
+    links: [
+      { label: "GitHub", href: "https://github.com/Tramanata/InferenceOps" },
     ],
   },
   {
