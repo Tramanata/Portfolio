@@ -96,6 +96,128 @@
   padding-top: 32px;
 }
 
+/* 2027 1,000-mile running goal progress tracker */
+.health-goal-card {
+  margin-bottom: 36px;
+  padding: 22px 24px 20px;
+  border-radius: 10px;
+  background: #fbf8f2;
+  border: 1px solid #ddd3c4;
+  border-left: 3px solid #a64b33;
+  box-shadow: 0 1px 2px rgba(70, 50, 30, 0.04);
+}
+
+.health-goal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.health-goal-heading .health-section-eyebrow {
+  margin-bottom: 4px;
+}
+
+.health-goal-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.health-goal-current {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #2a2420;
+}
+
+.health-goal-target {
+  color: #786b60;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.health-goal-status {
+  color: #786b60;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.health-goal-status--on-track {
+  color: #4f7d56;
+}
+
+.health-goal-status--behind {
+  color: #a64b33;
+}
+
+.health-goal-bar-wrap {
+  position: relative;
+  padding: 4px 0;
+}
+
+.health-goal-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #e9e0d3;
+  overflow: hidden;
+}
+
+.health-goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #a64b33;
+  transition: width 320ms ease;
+}
+
+.health-goal-fill--on-track {
+  background: #4f7d56;
+}
+
+.health-goal-fill--behind {
+  background: #a64b33;
+}
+
+.health-goal-pace-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #2a2420;
+  transform: translateX(-1px);
+  opacity: 0.55;
+}
+
+.health-goal-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.health-goal-meta {
+  color: #5c534b;
+  font-weight: 500;
+}
+
+.health-goal-pace {
+  color: #786b60;
+}
+
 .health-activity h2 {
   margin: 0 0 24px;
   color: #2a2420;
@@ -922,6 +1044,11 @@
     padding: 16px;
   }
 
+  .health-goal-card {
+    padding: 18px;
+    margin-bottom: 28px;
+  }
+
   .health-metrics dd {
     font-size: 24px;
   }
@@ -940,6 +1067,7 @@
   .health-pager-btn,
   .health-today-btn,
   .health-progress-fill,
+  .health-goal-fill,
   .health-bar-fill,
   .health-activity-row {
     transition: none;
