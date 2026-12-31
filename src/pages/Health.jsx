@@ -4,6 +4,7 @@ import RunningSection from "../components/health/running/RunningSection";
 import HikingSection from "../components/health/hiking/HikingSection";
 import ClimbingSection from "../components/health/climbing/ClimbingSection";
 import OverallSection from "../components/health/OverallSection";
+import RunningGoalTracker from "../components/health/RunningGoalTracker";
 import HealthAvatar from "../components/health/HealthAvatar";
 import "../styles/Health.css";
 
@@ -59,6 +60,9 @@ export default function Health() {
           className="health-activity"
           aria-label={activeActivity}
         >
+          {(activeActivity === "Overall" || activeActivity === "Running") && (
+            <RunningGoalTracker />
+          )}
           {activeActivity === "Overall" && <OverallSection />}
           {activeActivity === "Running" && <RunningSection />}
           {activeActivity === "Hiking" && <HikingSection />}

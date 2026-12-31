@@ -400,3 +400,57 @@ export async function fetchSportActivities(sportType, { limit = 60 } = {}) {
     source: "supabase",
   };
 }
+
+/**
+ * Fetches total running distance (in miles) for a given calendar year
+ * from Supabase if configured, or filters the sample dataset locally.
+ */
+export async function fetchYearlyRunningMiles(year) {
+  const startDate = `${year}-01-01`;
+  const endDate = `${year}-12-31`;
+
+  if (!isSupabaseConfigured()) {
+    const sample = buildSampleHealthData();
+    const yearRuns = sample.activities.filter(
+      (a) =>
+        a.sport_type === "running" &&
+        a.activity_date >= startDate &&
+        a.activity_date <= endDate
+    );
+    const totalMeters = yearRuns.reduce(
+      (sum, r) => sum + (Number(r.distance_meters) || 0),
+      0
+    );
+    return {
+      miles: totalMeters / 1609.344,
+      runCount: yearRuns.length,
+      source: "sample",
+    };
+  }
+
+  const headers = {
+    apikey: SUPABASE_KEY,
+  };
+  if (!SUPABASE_KEY.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+  }
+
+  const url = `${SUPABASE_URL}/rest/v1/public_health_activities?sport_type=eq.running&activity_date=gte.${startDate}&activity_date=lte.${endDate}&select=distance_meters&limit=1000`;
+
+  const res = await fetch(url, { headers });
+  if (!res.ok) {
+    throw new Error(`Failed to load ${year} running miles from Supabase.`);
+  }
+
+  const rows = await res.json();
+  const totalMeters = rows.reduce(
+    (sum, r) => sum + (Number(r.distance_meters) || 0),
+    0
+  );
+
+  return {
+    miles: totalMeters / 1609.344,
+    runCount: rows.length,
+    source: "supabase",
+  };
+}
